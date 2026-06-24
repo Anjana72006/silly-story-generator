@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silly Story Generator</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(-45deg, #ffecd2, #994b73, #e795ca, #fad0c4);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        background: rgba(225, 148, 181, 0.92);
+        width: 85%;
+        max-width: 750px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        text-align: center;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 20px;
+    }
+
+    button {
+        margin: 6px;
+        padding: 12px 18px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s ease;
+    }
+
+    .generate {
+        background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #story {
+        margin-top: 20px;
+        padding: 20px;
+        background: #7d3451;
+        border-left: 6px solid #ff4d6d;
+        border-radius: 12px;
+        font-size: 20px;
+        line-height: 1.6;
+        min-height: 120px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: 0.5s ease;
+    }
+
+    #story.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Reactions */
+    .reactions {
+        margin-top: 15px;
+    }
+
+    .emoji-btn {
+        font-size: 24px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        margin: 5px;
+        transition: transform 0.2s;
+    }
+
+    .emoji-btn:hover {
+        transform: scale(1.3);
+    }
+
+    #reactionCount {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #444;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Silly Stories!</h1>
+
+    <button class="generate" onclick="generateStory()">Generate Story</button>
+
+    <div id="story">Click the button to generate a funny story!</div>
+
+    <!-- Reactions -->
+    <div class="reactions">
+        <button class="emoji-btn" onclick="react('❤️')">❤️</button>
+        <button class="emoji-btn" onclick="react('😂')">😂</button>
+        <button class="emoji-btn" onclick="react('👍')">👍</button>
+        <button class="emoji-btn" onclick="react('🔥')">🔥</button>
+    </div>
+
+    <div id="reactionCount">No reactions yet</div>
+</div>
+
+<script>
+
+const characters = [
+    "a dancing penguin",
+    "a giant hamster",
+    "a sleepy dinosaur",
+    "a singing potato",
+    "a flying monkey",
+    "a talking banana"
+];
+
+const places = [
+    "on the moon",
+    "inside a giant pizza",
+    "at a rainbow park",
+    "under the ocean",
+    "in a chocolate factory",
+    "on a floating island"
+];
+
+const actions = [
+    "started juggling coconuts",
+    "invented a rocket skateboard",
+    "challenged a duck to a dance battle",
+    "ate 200 marshmallows",
+    "painted everything purple",
+    "built a castle from pancakes"
+];
+
+const endings = [
+    "and became famous overnight!",
+    "which made everyone laugh.",
+    "before disappearing into a cupcake.",
+    "and won a golden trophy.",
+    "while singing opera.",
+    "and accidentally started a parade."
+];
+
+let currentStory = "";
+let reactions = { "❤️": 0, "😂": 0, "👍": 0, "🔥": 0 };
+
+function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* Generate story */
+function generateStory() {
+
+    currentStory =
+        `One day, ${randomItem(characters)} was ${randomItem(places)}. ` +
+        `Suddenly, it ${randomItem(actions)} ${randomItem(endings)}`;
+
+    const storyBox = document.getElementById("story");
+
+    storyBox.textContent = currentStory;
+
+    storyBox.classList.remove("show");
+    void storyBox.offsetWidth;
+    storyBox.classList.add("show");
+
+    // reset reactions
+    reactions = { "❤️": 0, "😂": 0, "👍": 0, "🔥": 0 };
+    updateReactions();
+}
+
+/* Reaction system */
+function react(emoji) {
+    reactions[emoji]++;
+    updateReactions();
+}
+
+function updateReactions() {
+    document.getElementById("reactionCount").textContent =
+        `❤️ ${reactions["❤️"]}  😂 ${reactions["😂"]}  👍 ${reactions["👍"]}  🔥 ${reactions["🔥"]}`;
+}
+
+</script>
+
+</body>
+</html>
